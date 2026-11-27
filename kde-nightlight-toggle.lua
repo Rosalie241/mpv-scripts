@@ -4,7 +4,6 @@
 -- @description  Disables night light on specific displays
 -- @author       Rosalie
 -- @license      GPL3
--- @downloadURL  https://github.com/Rosalie241/mpv-scripts
 -- ==/UserScript==
 
 local options = {
@@ -12,12 +11,12 @@ local options = {
     display_name = 'HDMI-A-1'
 }
 
-local function toggle_nightlight(current_required_state)
-    local get_state_cmd = { 'qdbus', 'org.kde.KWin', '/org/kde/KWin/NightLight', 'inhibited' }
+local function toggle_nightlight(current_inhibited_state)
+    local get_inhibited_state_cmd = { 'qdbus', 'org.kde.KWin', '/org/kde/KWin/NightLight', 'inhibited' }
     local toggle_cmd = { 'qdbus', 'org.kde.kglobalaccel', '/component/kwin', 'invokeShortcut', 'Toggle Night Color' }
 
-    local res = mp.command_native{name="subprocess", args=get_state_cmd, capture_stdout=true, playback_only=false}
-    if res.status == 0 and res.stdout == (tostring(current_required_state) .. '\n') then
+    local res = mp.command_native{name="subprocess", args=get_inhibited_state_cmd, capture_stdout=true, playback_only=false}
+    if res.status == 0 and res.stdout == (tostring(current_inhibited_state) .. '\n') then
         mp.command_native{name="subprocess", args=toggle_cmd, capture_stdout=true, playback_only=false}
     end
 end
